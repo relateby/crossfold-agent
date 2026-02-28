@@ -24,11 +24,11 @@ testing of each story.
 **Purpose**: Create all configuration files and project manifest. No source code yet.
 All [P]-marked tasks can be dispatched simultaneously after T001.
 
-- [ ] T001 Create `Cargo.toml` with package name `crossfold`, edition 2021, bin target, and runtime dependencies: `clap = { version = "4", features = ["derive"] }`, `anyhow = "1"`, `relateby-pattern = "0.1"`, `relateby-gram = "0.1"`
-- [ ] T002 [P] Create `rust-toolchain.toml` pinning `channel = "stable"` with `components = ["rustfmt", "clippy"]`
-- [ ] T003 [P] Create `rustfmt.toml` with `edition = "2021"` and `max_width = 100`
-- [ ] T004 [P] Create `.clippy.toml` with `msrv = "1.70"`
-- [ ] T005 [P] Create `justfile` with recipes: `ci` (chains fmt-check → lint → test, stops on first failure), `fmt-check` (`cargo fmt --check`), `lint` (`cargo clippy --all-targets -- -D warnings`), `test` (`cargo test --all-targets`), `fmt` (`cargo fmt`), `fix` (`cargo clippy --fix --allow-staged`), `build` (`cargo build`), `build-release` (`cargo build --release`), and `default` (lists available recipes)
+- [X] T001 Create `Cargo.toml` with package name `crossfold`, edition 2021, bin target, and runtime dependencies: `clap = { version = "4", features = ["derive"] }`, `anyhow = "1"`, `relateby-pattern = "0.1"`, `relateby-gram = "0.1"`
+- [X] T002 [P] Create `rust-toolchain.toml` pinning `channel = "stable"` with `components = ["rustfmt", "clippy"]`
+- [X] T003 [P] Create `rustfmt.toml` with `edition = "2021"` and `max_width = 100`
+- [X] T004 [P] Create `.clippy.toml` with `msrv = "1.70"`
+- [X] T005 [P] Create `justfile` with recipes: `ci` (chains fmt-check → lint → test, stops on first failure), `fmt-check` (`cargo fmt --check`), `lint` (`cargo clippy --all-targets -- -D warnings`), `test` (`cargo test --all-targets`), `fmt` (`cargo fmt`), `fix` (`cargo clippy --fix --allow-staged`), `build` (`cargo build`), `build-release` (`cargo build --release`), and `default` (lists available recipes)
 
 ---
 
@@ -39,12 +39,12 @@ All [P]-marked tasks can be dispatched simultaneously after T006.
 
 **⚠️ CRITICAL**: All user story phases depend on this phase completing successfully (T011 passing).
 
-- [ ] T006 Create `src/main.rs` with a placeholder `fn main() {}` only — no clap yet, just enough for `cargo check` to succeed
-- [ ] T007 [P] Create `src/commands/mod.rs` declaring `pub mod generate; pub mod analyze; pub mod execute;`
-- [ ] T008 [P] Create `src/commands/generate.rs` with `pub fn run() -> anyhow::Result<()> { Ok(()) }`
-- [ ] T009 [P] Create `src/commands/analyze.rs` with `pub fn run() -> anyhow::Result<()> { Ok(()) }`
-- [ ] T010 [P] Create `src/commands/execute.rs` with `pub fn run() -> anyhow::Result<()> { Ok(()) }`
-- [ ] T011 Run `cargo build` and fix any compilation errors before proceeding
+- [X] T006 Create `src/main.rs` with a placeholder `fn main() {}` only — no clap yet, just enough for `cargo check` to succeed
+- [X] T007 [P] Create `src/commands/mod.rs` declaring `pub mod generate; pub mod analyze; pub mod execute;`
+- [X] T008 [P] Create `src/commands/generate.rs` with `pub fn run() -> anyhow::Result<()> { Ok(()) }`
+- [X] T009 [P] Create `src/commands/analyze.rs` with `pub fn run() -> anyhow::Result<()> { Ok(()) }`
+- [X] T010 [P] Create `src/commands/execute.rs` with `pub fn run() -> anyhow::Result<()> { Ok(()) }`
+- [X] T011 Run `cargo build` and fix any compilation errors before proceeding
 
 **Checkpoint**: `cargo build` passes — source skeleton compiles.
 
@@ -61,12 +61,12 @@ the verification steps in `quickstart.md`. No test infrastructure required.
 
 ### Implementation for User Story 1
 
-- [ ] T012 [US1] Write `src/cli.rs` with three `#[derive(Args)]` structs: `GenerateArgs` (required `--goal <GOAL>: String`, optional `--output <PATH>: Option<PathBuf>`), `AnalyzeArgs` (required positional `input: PathBuf`), `ExecuteArgs` (required positional `input: PathBuf`)
-- [ ] T013 [US1] Rewrite `src/main.rs` with `#![deny(clippy::all)]`, `#![warn(clippy::pedantic)]`, a `#[derive(Parser)] struct Cli` owning a `#[command(subcommand)] command: Command`, a `#[derive(Subcommand)] enum Command` with variants `Generate(GenerateArgs)`, `Analyze(AnalyzeArgs)`, `Execute(ExecuteArgs)`, and a `main()` that parses `Cli`, matches on `command`, and delegates to the appropriate `commands::*::run()` function
-- [ ] T014 [P] [US1] Update `src/commands/generate.rs`: change `run()` signature to `run(args: GenerateArgs) -> anyhow::Result<()>` and print `generate: received goal "{}"` to stdout using the goal text from args
-- [ ] T015 [P] [US1] Update `src/commands/analyze.rs`: change `run()` signature to `run(args: AnalyzeArgs) -> anyhow::Result<()>` and print `analyze: received input "{}"` to stdout using the path from args
-- [ ] T016 [P] [US1] Update `src/commands/execute.rs`: change `run()` signature to `run(args: ExecuteArgs) -> anyhow::Result<()>` and print `execute: received input "{}"` to stdout using the path from args
-- [ ] T017 [US1] Update `src/commands/mod.rs` to re-export the updated `run` function from each module; run `cargo build` to confirm zero errors and zero warnings; manually verify `crossfold --help`, `crossfold generate --help`, `crossfold analyze --help`, `crossfold execute --help` all exit 0 with correct argument documentation
+- [X] T012 [US1] Write `src/cli.rs` with three `#[derive(Args)]` structs: `GenerateArgs` (required `--goal <GOAL>: String`, optional `--output <PATH>: Option<PathBuf>`), `AnalyzeArgs` (required positional `input: PathBuf`), `ExecuteArgs` (required positional `input: PathBuf`)
+- [X] T013 [US1] Rewrite `src/main.rs` with `#![deny(clippy::all)]`, `#![warn(clippy::pedantic)]`, a `#[derive(Parser)] struct Cli` owning a `#[command(subcommand)] command: Command`, a `#[derive(Subcommand)] enum Command` with variants `Generate(GenerateArgs)`, `Analyze(AnalyzeArgs)`, `Execute(ExecuteArgs)`, and a `main()` that parses `Cli`, matches on `command`, and delegates to the appropriate `commands::*::run()` function
+- [X] T014 [P] [US1] Update `src/commands/generate.rs`: change `run()` signature to `run(args: GenerateArgs) -> anyhow::Result<()>` and print `generate: received goal "{}"` to stdout using the goal text from args
+- [X] T015 [P] [US1] Update `src/commands/analyze.rs`: change `run()` signature to `run(args: AnalyzeArgs) -> anyhow::Result<()>` and print `analyze: received input "{}"` to stdout using the path from args
+- [X] T016 [P] [US1] Update `src/commands/execute.rs`: change `run()` signature to `run(args: ExecuteArgs) -> anyhow::Result<()>` and print `execute: received input "{}"` to stdout using the path from args
+- [X] T017 [US1] Update `src/commands/mod.rs` to re-export the updated `run` function from each module; run `cargo build` to confirm zero errors and zero warnings; manually verify `crossfold --help`, `crossfold generate --help`, `crossfold analyze --help`, `crossfold execute --help` all exit 0 with correct argument documentation
 
 **Checkpoint**: User Story 1 complete — binary builds, all `--help` outputs work correctly,
 stubs acknowledge valid invocations.
@@ -85,10 +85,10 @@ stdout acknowledgement and exit 0.
 
 ### Implementation for User Story 2
 
-- [ ] T018 [P] [US2] Add `UserGoal` validation to `src/commands/generate.rs`: after receiving args, trim the goal string; if it is empty, use `anyhow::bail!("goal must not be empty")` to emit an error to stderr and exit non-zero; if `--output` is specified, verify the parent directory exists using `std::fs::metadata`, bail with a descriptive message if not
-- [ ] T019 [P] [US2] Add `GramFilePath` validation to `src/commands/analyze.rs`: check that `args.input` exists using `args.input.try_exists()?`; bail with `"no such file: {}"` if missing; check `args.input.is_file()`; bail with `"expected a file, got a directory: {}"` if it is a directory
-- [ ] T020 [P] [US2] Add `GramFilePath` validation to `src/commands/execute.rs`: apply the same file existence and file-vs-directory checks as T019, with the same error message format
-- [ ] T021 [US2] Run `cargo build` to confirm zero errors; manually execute all error-case verification steps from `quickstart.md` (empty goal, non-existent file paths for analyze and execute); confirm stderr messages and non-zero exit codes
+- [X] T018 [P] [US2] Add `UserGoal` validation to `src/commands/generate.rs`: after receiving args, trim the goal string; if it is empty, use `anyhow::bail!("goal must not be empty")` to emit an error to stderr and exit non-zero; if `--output` is specified, verify the parent directory exists using `std::fs::metadata`, bail with a descriptive message if not
+- [X] T019 [P] [US2] Add `GramFilePath` validation to `src/commands/analyze.rs`: check that `args.input` exists using `args.input.try_exists()?`; bail with `"no such file: {}"` if missing; check `args.input.is_file()`; bail with `"expected a file, got a directory: {}"` if it is a directory
+- [X] T020 [P] [US2] Add `GramFilePath` validation to `src/commands/execute.rs`: apply the same file existence and file-vs-directory checks as T019, with the same error message format
+- [X] T021 [US2] Run `cargo build` to confirm zero errors; manually execute all error-case verification steps from `quickstart.md` (empty goal, non-existent file paths for analyze and execute); confirm stderr messages and non-zero exit codes
 
 **Checkpoint**: User Story 2 complete — all argument validation works correctly, error messages
 are descriptive, exit codes are correct.
@@ -106,11 +106,11 @@ test count covers all three subcommands. Introduce a deliberate formatting error
 
 ### Implementation for User Story 3
 
-- [ ] T022 [US3] Add dev-dependencies to `Cargo.toml`: `assert_cmd = "2"` and `predicates = "3"` under `[dev-dependencies]`
-- [ ] T023 [P] [US3] Write `tests/integration/generate_cmd.rs` with at minimum: a test that invokes `crossfold generate --goal "hello world"` via `assert_cmd::Command::cargo_bin("crossfold")` and asserts `.success()` with stdout containing "generate"; a test that invokes `crossfold generate --goal ""` and asserts `.failure()` with stderr containing a non-empty error message
-- [ ] T024 [P] [US3] Write `tests/integration/analyze_cmd.rs` with at minimum: a test that creates a temp file with `tempfile` or a fixture path, invokes `crossfold analyze <path>`, and asserts `.success()`; a test that invokes `crossfold analyze /tmp/does-not-exist-crossfold-test.gram` and asserts `.failure()` with stderr containing an error message
-- [ ] T025 [P] [US3] Write `tests/integration/execute_cmd.rs` with the same pattern as T024 but for the `execute` subcommand
-- [ ] T026 [US3] Run `just ci` end-to-end; fix any rustfmt violations (`just fmt`), clippy warnings (`just fix`), or test failures before marking complete
+- [X] T022 [US3] Add dev-dependencies to `Cargo.toml`: `assert_cmd = "2"` and `predicates = "3"` under `[dev-dependencies]`
+- [X] T023 [P] [US3] Write `tests/integration/generate_cmd.rs` with at minimum: a test that invokes `crossfold generate --goal "hello world"` via `assert_cmd::Command::cargo_bin("crossfold")` and asserts `.success()` with stdout containing "generate"; a test that invokes `crossfold generate --goal ""` and asserts `.failure()` with stderr containing a non-empty error message
+- [X] T024 [P] [US3] Write `tests/integration/analyze_cmd.rs` with at minimum: a test that creates a temp file with `tempfile` or a fixture path, invokes `crossfold analyze <path>`, and asserts `.success()`; a test that invokes `crossfold analyze /tmp/does-not-exist-crossfold-test.gram` and asserts `.failure()` with stderr containing an error message
+- [X] T025 [P] [US3] Write `tests/integration/execute_cmd.rs` with the same pattern as T024 but for the `execute` subcommand
+- [X] T026 [US3] Run `just ci` end-to-end; fix any rustfmt violations (`just fmt`), clippy warnings (`just fix`), or test failures before marking complete
 
 **Checkpoint**: User Story 3 complete — `just ci` exits 0, all tests pass, zero lint warnings,
 zero format violations.
@@ -121,8 +121,8 @@ zero format violations.
 
 **Purpose**: Final validation against the quickstart and any housekeeping tasks.
 
-- [ ] T027 Run all verification steps from `quickstart.md` in sequence, confirming each of SC-001 through SC-006 is satisfied; document any discrepancy found
-- [ ] T028 [P] Create `src/error.rs` as an empty reserved module (`// Reserved for typed error types`) and declare it in `src/main.rs` with `mod error;` — establishes the extension point without adding complexity
+- [X] T027 Run all verification steps from `quickstart.md` in sequence, confirming each of SC-001 through SC-006 is satisfied; document any discrepancy found
+- [X] T028 [P] Create `src/error.rs` as an empty reserved module (`// Reserved for typed error types`) and declare it in `src/main.rs` with `mod error;` — establishes the extension point without adding complexity
 
 ---
 
