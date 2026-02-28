@@ -21,7 +21,7 @@ markdown artifacts consumed linearly. The new system produces a pattern graph: t
 decomposition workflow expressed as structure rather than prose, making it queryable,
 composable, and executable.
 
-The `hello-spec` repository (`https://github.com/relateby/hello-spec`) serves a dual role.
+The `hello-spec` submodule (`corpus/hello-spec`) serves a dual role.
 Its input — the user goal "a classic hello world python script that produces dynamic
 greetings" — is the seed for the MVP. Its output — `greeting.py` and the acceptance criteria
 in `quickstart.md` — is the gold standard against which the system's output is evaluated.

@@ -1,0 +1,3 @@
+[submodule "corpus/hello-spec"]
+	path = corpus/hello-spec
+	url = https://github.com/relateby/hello-spec

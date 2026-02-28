@@ -85,3 +85,11 @@ MVP delivers three user stories in priority order:
 | `docs/gram-notation.md` | Gram syntax → Pattern structure mapping |
 | `.specify/memory/constitution.md` | Project constitution — principles and technology constraints |
 | `proposals/MVP.md` | MVP feature specification with acceptance criteria |
+
+## Active Technologies
+- Rust (stable channel), edition 2021, MSRV 1.70.0 (required by pattern-rs) + clap 4.5.x (`derive` feature), anyhow 1.x, pattern-core (git), gram-codec (git) (001-init-rust-cli)
+- N/A — scaffold only, no persistent state (001-init-rust-cli)
+- Rust (stable channel), edition 2021, MSRV 1.70.0 (required by relateby-pattern) + clap 4.5.x (`derive` feature), anyhow 1.x, relateby-pattern 0.1, relateby-gram 0.1 (001-init-rust-cli)
+
+## Recent Changes
+- 001-init-rust-cli: Added Rust (stable channel), edition 2021, MSRV 1.70.0 (required by pattern-rs) + clap 4.5.x (`derive` feature), anyhow 1.x, pattern-core (git), gram-codec (git)
